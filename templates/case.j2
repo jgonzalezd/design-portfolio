@@ -1,0 +1,135 @@
+{% extends "base.j2" %}
+{% macro heading(h, id) -%}
+<h2 class="duo reveal" id="{{ id }}-h"><span>{{ h[0] }}</span><span>{{ h[1] }}</span></h2>
+{%- endmacro %}
+{% macro img(i, alt, lazy=True) -%}
+<img src="{{ root }}assets/img/{{ i.img }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ alt or i.alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+{% block main %}
+<section class="case-hero" id="top" data-hero>
+  <canvas class="strands" id="strands" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="col">
+    <p class="crumbs"><a href="index.html#work">{{ c.back }}</a><span class="box">{{ c.case_word }} {{ page.n }} {{ c.of }} 3</span></p>
+    <h1><span class="t1">{{ page.h1[0] }}</span><span class="t2">{{ page.h1[1] }}</span></h1>
+    <p class="lede">{{ page.lede }}</p>
+    <p class="links">{% for href, label in page.links %}<a class="ul" href="{{ href }}" target="_blank" rel="noopener">{{ label }}{{ arrow | safe }}</a>{% endfor %}</p>
+  </div>
+</section>
+
+<section class="band tight" aria-label="{{ c.meta_label }}"><div class="col">
+  <dl class="meta frost">{% for k, v in page.meta %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+</div></section>
+
+{% for s in page.sections %}
+{%- if s.type == 'figure' %}
+<section class="band tight"><div class="col">
+  <figure class="shot {{ s.size }}"><div class="frame">{{ img(s, s.alt, not loop.first) }}</div><figcaption>{{ s.caption }}</figcaption></figure>
+</div></section>
+{%- elif s.type == 'text' %}
+<section class="band" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h"><div class="col">
+  {{ heading(s.h, s.id) }}
+  <div class="prose">{% for p in s.p %}<p>{{ p }}</p>{% endfor %}</div>
+</div></section>
+{%- elif s.type == 'flow' %}
+<section class="band tight"><div class="col">
+  <div class="flow-wrap"><h3>{{ s.h }}</h3>
+    <ol class="flow frost">{% for b in s.boxes %}<li><span class="box">{{ b }}</span></li>{% endfor %}</ol>
+  </div>
+</div></section>
+{%- elif s.type == 'decisions' %}
+<section class="band" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h"><div class="col">
+  {{ heading(s.h, s.id) }}
+  <ol class="decs">
+    {%- for t, body, out in s['items'] %}
+    <li class="dec">
+      <span class="num" aria-hidden="true"><i></i><b>{{ '%02d' % loop.index }}</b></span>
+      <h3>{{ t }}</h3>
+      <div class="body"><p>{{ body }}</p>{% if out %}<p class="out"><span class="box">{{ c.left_out }}</span><span>{{ out }}</span></p>{% endif %}</div>
+    </li>
+    {%- endfor %}
+  </ol>
+</div></section>
+{%- elif s.type == 'stats' %}
+<section class="band tight"><div class="col">
+  <dl class="figs frost">{% for v, l in s['items'] %}<div><dt>{{ v }}</dt><dd>{{ l }}</dd></div>{% endfor %}</dl>
+  <p class="src">{{ s.source }}</p>
+</div></section>
+{%- elif s.type == 'pair' %}
+<section class="band tight"><div class="col">
+  <figure class="shot wide"><div class="pair">
+    {%- for i in s['items'] %}<div class="cell"><span class="box">{{ i.label }}</span>{{ img(i, i.alt) }}</div>{% endfor -%}
+  </div><figcaption>{{ s.caption }}</figcaption></figure>
+</div></section>
+{%- elif s.type == 'pairmixed' %}
+<section class="band tight"><div class="col">
+  <figure class="shot wide"><div class="mixed"><div class="ph">{{ img(s.phone, s.phone.alt, False) }}</div><div>{{ img(s.wide, s.wide.alt, False) }}</div></div><figcaption>{{ s.caption }}</figcaption></figure>
+</div></section>
+{%- elif s.type == 'quotes' %}
+<section class="band" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h"><div class="col">
+  {{ heading(s.h, s.id) }}
+  <div class="prose"><p>{{ s.p }}</p></div>
+  <ul class="quotes">{% for q, src in s['items'] %}<li class="frost"><blockquote>{{ q }}</blockquote><cite>{{ src }}</cite></li>{% endfor %}</ul>
+</div></section>
+{%- elif s.type == 'chart' %}
+<section class="band" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h"><div class="col">
+  {{ heading(s.h, s.id) }}
+  <div class="prose">{% for p in s.p %}<p>{{ p }}</p>{% endfor %}</div>
+  <div class="chart frost">
+    <div class="chart-top">
+      <p class="prompt">{{ s.prompt }}</p>
+      <div class="legend" aria-hidden="true">
+        <span class="scale">{{ s.legend_score }} <i class="sc sc0"></i><i class="sc sc1"></i><i class="sc sc2"></i><i class="sc sc3"></i></span>
+        <span><i class="sc nm"></i>{{ s.legend_nm }}</span>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="mx-wrap">
+        <table class="mx" id="mx">
+          <caption class="sr-only">{{ s.h[0] }} {{ s.h[1] }}</caption>
+          <thead><tr><th scope="col">{{ s.audience }}</th>{% for k, short, long in s.cols %}<th scope="col" title="{{ long }}"><span aria-hidden="true">{{ short }}</span><span class="sr-only">{{ long }}</span></th>{% endfor %}</tr></thead>
+          {%- for g in chart_groups %}
+          <tbody>
+            <tr><th class="grp" colspan="{{ s.cols | length + 1 }}" scope="colgroup">{{ g.label }}<span class="n">{{ g.rows | length }}</span></th></tr>
+            {%- for r in g.rows %}
+            <tr class="row" data-d="{{ r.json }}">
+              <th scope="row"><button class="rowbtn" type="button" aria-pressed="false" aria-controls="mx-detail"><span class="id">{{ r.id }}</span>{{ r.noise }}</button></th>
+              {%- for k, short, long in s.cols %}{% set v = r.scores[k] %}<td>{% if v is none %}<i class="sc nm" role="img" aria-label="{{ long }}: {{ s.legend_nm | lower }}"></i>{% else %}<i class="sc sc{{ v }}" role="img" aria-label="{{ long }}: {{ v }}/3"></i>{% endif %}</td>{% endfor %}
+            </tr>
+            {%- endfor %}
+          </tbody>
+          {%- endfor %}
+        </table>
+      </div>
+      <aside class="detail" id="mx-detail" aria-live="polite"><div class="sticky"></div></aside>
+    </div>
+    <template id="mx-tpl">
+      <span class="box route" data-f="route"></span>
+      <h3><span data-f="noise"></span></h3>
+      <dl>
+        <div><dt>{{ s.detail.situation }}</dt><dd data-f="situation"></dd></div>
+        <div><dt>{{ s.detail.person }}</dt><dd data-f="person"></dd></div>
+        <div><dt>{{ s.detail.why }}</dt><dd class="why" data-f="reason"></dd></div>
+      </dl>
+      <p class="src" data-f="id"></p>
+    </template>
+  </div>
+  <p class="src">{{ s.source }}</p>
+</div></section>
+{%- elif s.type == 'langbar' %}
+<section class="band tight"><div class="col">
+  <div class="lb frost">
+    <h3>{{ s.h }}</h3>
+    <p class="sentence">{{ s.sentence }}</p>
+    <div class="bar" role="img" aria-label="{{ s.sentence }}"><div class="part" style="--p:{{ '%.2f' % (100 * s.part / s.whole) }}%"></div><div class="rest"></div></div>
+    <div class="keys" aria-hidden="true"><span><i class="k1"></i>{{ s.part_label }}</span><span><i class="k2"></i>{{ s.rest_label }}</span></div>
+  </div>
+  <p class="src">{{ s.source }}</p>
+</div></section>
+{%- endif %}
+{% endfor %}
+
+<section class="band tight" aria-label="{{ c.next }}"><div class="col">
+  <a class="next frost crop" href="{{ next.slug }}.html"><span><span class="lbl">{{ c.next }} · {{ next.n }} {{ c.of }} 3</span><span class="nm">{{ next.name }}</span></span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h19M16 7l7 7-7 7"/></svg></a>
+</div></section>
+{% endblock %}

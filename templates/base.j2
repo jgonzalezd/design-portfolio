@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="theme-color" content="#0B0908">
+<link rel="canonical" href="{{ base_url }}{{ self_path }}">
+<link rel="alternate" hreflang="en" href="{{ base_url }}{{ en_path }}">
+<link rel="alternate" hreflang="es" href="{{ base_url }}{{ es_path }}">
+<link rel="alternate" hreflang="x-default" href="{{ base_url }}{{ en_path }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ base_url }}{{ self_path }}">
+<meta property="og:image" content="{{ base_url }}assets/og.jpg">
+<meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'es_419' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ c.skip }}</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s3"/><stop offset="1" class="s4"/></linearGradient>
+<linearGradient id="gR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" class="s5"/><stop offset="1" class="s6"/></linearGradient>
+<linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="h1"/><stop offset="1" class="h2"/></linearGradient>
+<linearGradient id="gLh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="h3"/><stop offset="1" class="h4"/></linearGradient>
+<linearGradient id="gRh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" class="h5"/><stop offset="1" class="h6"/></linearGradient>
+</defs></svg>
+<div class="page{% if is_case %} case-page{% endif %}" id="page">
+<div class="atmo" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="rails" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr"><div class="hdr-in">
+  <a class="brand" href="{{ home }}">{{ cube | safe }}<span>{{ c.brand }}</span></a>
+  <nav class="nav" id="nav" aria-label="{{ c.nav_label }}"><ul>
+    {%- for href, label in c.nav %}<li><a href="{{ navhref(href) }}">{{ label }}</a></li>{% endfor -%}
+  </ul></nav>
+  <div class="hdr-end">
+    <nav class="lang" aria-label="{{ c.lang_label }}">
+      {%- if lang == 'en' %}<span aria-current="true" lang="en">EN</span><a href="{{ other_href }}" hreflang="es" lang="es" aria-label="Español">ES</a>
+      {%- else %}<a href="{{ other_href }}" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true" lang="es">ES</span>{% endif -%}
+    </nav>
+    <a class="ul" href="#contact">{{ c.cta }}</a>
+  </div>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr-only">{{ c.menu }}</span></button>
+</div></header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="contact" id="contact">
+  <canvas class="strands-end" id="strands-end" aria-hidden="true"></canvas>
+  <div class="col">
+    <h2 class="duo reveal"><span>{{ c.contact_h[0] }}</span><span>{{ c.contact_h[1] }}</span></h2>
+    <div class="reach-panel frost crop" data-copyscope>
+      <div class="reach-big">
+        <span class="addr">{{ email }}</span>
+        <div class="btns">
+          <a class="btn" href="mailto:{{ email }}"><span class="dot" aria-hidden="true"></span>{{ c.mail }}</a>
+          <button class="btn" type="button" data-copy data-done="{{ c.copied }}" data-sel="{{ sel_text }}" data-status="{{ c.status_copied }}"><span class="dot" aria-hidden="true"></span><span class="lbl">{{ c.copy_btn }}</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="avail">{{ c.avail }}</p>
+    <ul class="social">
+      {%- for href, label in c.links %}<li><a class="ul" href="{{ href }}" target="_blank" rel="noopener">{{ label }}{{ arrow | safe }}</a></li>{% endfor -%}
+    </ul>
+  </div>
+  <div class="foot-row"><span>{{ c.foot }}</span><span class="note">{{ c.notice or 'design.jgonzalez.dev' }}</span></div>
+</footer>
+<p class="sr-only" role="status" id="status"></p>
+</div>
+<script src="{{ root }}assets/site.js"></script>
+</body>
+</html>

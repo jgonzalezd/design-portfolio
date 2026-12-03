@@ -1,0 +1,66 @@
+{% extends "base.j2" %}
+{% block main %}
+<section class="hero" id="top" data-hero>
+  <canvas class="strands" id="strands" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="kicker">{{ page.kicker }}</p>
+      <h1><span class="t1">{{ page.h1[0] }}</span><span class="t2">{{ page.h1[1] }}</span></h1>
+    </div>
+    <div class="hero-vis">
+      <div class="core-box" aria-hidden="true">
+        <div class="cross"><i class="cx"></i><i class="cy"></i></div>
+        <svg class="rays" id="rays"></svg>
+        <div class="core" id="core">{{ cube | safe }}</div>
+      </div>
+      <ul class="seats" id="seats">
+        {%- for href, name, note in page.seats %}
+        <li style="--dx:{{ seat_pos[loop.index0][0] }};--dy:{{ seat_pos[loop.index0][1] }}"><a href="{{ href }}"><span class="tag">{{ name }}</span><span class="at">{{ note }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="hero-foot">
+      <p class="lede">{{ page.lede }}</p>
+      <div class="reach" data-copyscope>
+        <p class="avail">{{ c.avail }}</p>
+        <div class="mailrow">
+          <span class="addr">{{ email }}</span>
+          <button class="btn" type="button" data-copy data-done="{{ c.copied }}" data-sel="{{ sel_text }}" data-status="{{ c.status_copied }}"><span class="dot" aria-hidden="true"></span><span class="lbl">{{ c.copy_btn }}</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" aria-labelledby="work-h"><div class="col">
+  <h2 class="duo reveal" id="work-h"><span>{{ page.work_h[0] }}</span><span>{{ page.work_h[1] }}</span></h2>
+  <p class="intro">{{ page.work_intro }}</p>
+  <div class="prods">
+    {%- for p in page.cards %}
+    <article class="prod frost crop" aria-labelledby="p-{{ p.slug }}">
+      <div class="prod-text">
+        <div class="prod-name"><span class="box" id="p-{{ p.slug }}">{{ p.name }}</span><span class="status">{{ p.status }}</span></div>
+        <h3><span>{{ p.h[0] }}</span><span>{{ p.h[1] }}</span></h3>
+        <p class="what">{{ p.what }}</p>
+        <dl class="pfacts">{% for v, l in p.facts %}<div><dt>{{ v }}</dt><dd>{{ l }}</dd></div>{% endfor %}</dl>
+        <p class="links"><a class="ul" href="{{ p.slug }}.html">{{ page.read }}<span class="sr-only">: {{ p.name }}</span>{{ arrow | safe }}</a></p>
+      </div>
+      <figure class="prod-shot"><img src="{{ root }}assets/img/{{ p.img }}" width="{{ p.w }}" height="{{ p.h_px }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></figure>
+    </article>
+    {%- endfor %}
+  </div>
+</div></section>
+
+<section class="band" id="method" aria-labelledby="method-h"><div class="col">
+  <h2 class="duo reveal" id="method-h"><span>{{ page.method_h[0] }}</span><span>{{ page.method_h[1] }}</span></h2>
+  <ul class="method">
+    {%- for h, p in page.method %}<li class="frost"><h3>{{ h }}</h3><p>{{ p }}</p></li>{% endfor -%}
+  </ul>
+</div></section>
+
+<section class="band" id="about" aria-labelledby="about-h"><div class="col">
+  <h2 class="duo reveal" id="about-h"><span>{{ page.about_h[0] }}</span><span>{{ page.about_h[1] }}</span></h2>
+  <div class="prose">{% for p in page.about %}<p>{{ p }}</p>{% endfor %}</div>
+</div></section>
+{% endblock %}
