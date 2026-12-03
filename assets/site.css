@@ -317,6 +317,21 @@ table.mx { width: 100%; border-collapse: collapse; font-size: 14px; }
 .method h3 { font-size: clamp(23px, 2vw, 28px); letter-spacing: -.045em; line-height: 1.1; }
 .method p { color: var(--ink-2); font-size: 17px; line-height: 1.6; }
 
+/* landing: current project */
+.now-head { margin-top: 30px; display: grid; gap: 18px; }
+.now-head .intro { margin-top: 0; }
+.now-fig { margin-top: 56px; }
+.now-fig.phone { max-width: 920px; }
+.now-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.now-card { padding: 28px; display: grid; gap: 16px; align-content: start; }
+.now-card h3 { font-size: clamp(23px, 2vw, 28px); letter-spacing: -.045em; line-height: 1.1; }
+.now-card p { color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.now-q { margin: 0; padding-left: 18px; border-left: 2px solid var(--hot); display: grid; gap: 8px; }
+.now-q blockquote { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
+.now-q blockquote::before { content: "“"; color: var(--hot); }
+.now-q blockquote::after { content: "”"; color: var(--hot); }
+.now-q figcaption { font-size: 14px; color: var(--muted); }
+
 /* next case */
 .next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 34px 32px; text-decoration: none; transition: background-color .3s, border-color .3s; }
 .next:hover { background: var(--glass-2); border-color: var(--hair-3); }
@@ -411,6 +426,9 @@ table.mx { width: 100%; border-collapse: collapse; font-size: 14px; }
   .prod-shot img { max-height: 340px; }
   .method { grid-template-columns: minmax(0, 1fr); }
   .method li { min-height: 0; padding: 22px 18px; }
+  .now-fig { margin-top: 40px; }
+  .now-pair { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .now-card { padding: 22px 18px; }
   .next { padding: 24px 18px; }
   .contact { padding-top: 96px; }
   .foot-row { margin-top: 80px; }

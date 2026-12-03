@@ -52,6 +52,27 @@
   </div>
 </div></section>
 
+{%- set n = page.now %}
+<section class="band" id="now" aria-labelledby="now-h"><div class="col">
+  <h2 class="duo reveal" id="now-h"><span>{{ n.h[0] }}</span><span>{{ n.h[1] }}</span></h2>
+  <div class="now-head">
+    <p class="prod-name"><span class="box">{{ n.name }}</span><span class="status">{{ n.status }}</span></p>
+    <p class="intro">{{ n.intro }}</p>
+  </div>
+  <figure class="shot wide now-fig"><div class="frame"><img src="{{ root }}assets/img/{{ n.plan.img }}" width="{{ n.plan.w }}" height="{{ n.plan.h_px }}" alt="{{ n.plan.alt }}" loading="lazy" decoding="async"></div><figcaption>{{ n.plan.cap }}</figcaption></figure>
+  <div class="now-pair">
+    {%- for it in n.pair %}
+    <article class="now-card frost"><h3>{{ it.h }}</h3><figure class="now-q"><blockquote>{{ it.q }}</blockquote><figcaption>{{ n.quote_by }}</figcaption></figure><p>{{ it.p }}</p></article>
+    {%- endfor %}
+  </div>
+  <figure class="shot now-fig phone"><div class="frame"><img src="{{ root }}assets/img/{{ n.phone.img }}" width="{{ n.phone.w }}" height="{{ n.phone.h_px }}" alt="{{ n.phone.alt }}" loading="lazy" decoding="async"></div><figcaption>{{ n.phone.cap }}</figcaption></figure>
+  <div class="now-pair">
+    {%- for it in n.side %}
+    <article class="now-card frost"><h3>{{ it.h }}</h3><p>{{ it.p }}</p></article>
+    {%- endfor %}
+  </div>
+</div></section>
+
 <section class="band" id="method" aria-labelledby="method-h"><div class="col">
   <h2 class="duo reveal" id="method-h"><span>{{ page.method_h[0] }}</span><span>{{ page.method_h[1] }}</span></h2>
   <ul class="method">
